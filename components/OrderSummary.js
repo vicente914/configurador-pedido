@@ -6,6 +6,5 @@ export function crearOrderSummary(resumen, onVaciarCarrito) {
   panel.className = "order-summary";
 
   // ... pinta los totales y conecta el botón al callback onVaciarCarrito() ...
-
   return panel;
 }
