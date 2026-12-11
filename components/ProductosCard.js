@@ -5,13 +5,13 @@ export function crearProductCard(producto) {
   img.src = producto.imagen;
   var p = document.createElement("p");
   p.innerHTML = producto.nombre;
-  let buttonMas = document.createElement(button);
+  let buttonMas = document.createElement("button");
   buttonMas.innerHTML = "+";
   buttonMas.addEventListener("click", ()=>producto.stock = producto.stock + 1);
   let stockP = document.createElement("p");
   stockP.innerHTML = producto.stock;
 
-  let buttonMenos = document.createElement(button);
+  let buttonMenos = document.createElement("button");
   buttonMenos.innerHTML = "-";
   buttonMenos.addEventListener("click", ()=>(producto.stock-1>0)?producto.stock = producto.stock - 1:"");
   // ... creación de nodos internos y eventos ...

@@ -1,5 +1,6 @@
-import { crearProductCard } from "./components/ProductosCard";
-import { crearOrderSummary } from "./components/OrderSummary";
+
+import { crearProductCard } from "./components/ProductosCard.js";
+import { crearOrderSummary } from "./components/OrderSummary.js";
 
 const productos = [
   { id: 1, nombre: "Teclado Mecánico RGB", precio: 65, stock: 4 },
@@ -15,8 +16,8 @@ let seleccion = {
 };
 
 
-catalogo = document.getElementById("catalogo");
-for (producto of productos){
+let catalogo = document.getElementById("catalogo");
+for (let producto of productos){
     catalogo.appendChild(crearProductCard(producto));
 }
 
