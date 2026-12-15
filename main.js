@@ -4,7 +4,7 @@ import { crearOrderSummary } from "./components/OrderSummary.js";
 const productos = [
   { id: 1, nombre: "Teclado Mecánico RGB", precio: 65, stock: 4 },
   { id: 2, nombre: "Ratón Inalámbrico Pro", precio: 45, stock: 2 },
-  { id: 3, nombre: "Alfombrilla XL", precio: 18, stock: 10, img: 'hola' }
+  { id: 3, nombre: "Alfombrilla XL", precio: 18, stock: 10}
 ];
 
 
@@ -18,15 +18,44 @@ let seleccion = {
 
 
 const catalogo = document.getElementById("catalogo");
-for (const producto of productos){
+function actualizarVista(){
+  catalogo.innerHTML = '';
+  for (const producto of productos){
     //console.log(producto);
-    catalogo.appendChild(crearProductCard(producto));
+    
+    catalogo.appendChild(crearProductCard(producto, seleccion[producto.id], cambiarCantidad));
+  }
+
 }
 
 
 const resumen = document.getElementById("resumen");
-resumen.appendChild(crearOrderSummary());
+function pintarResumen(){
+  resumen.innerHTML = '';
+
+  resumen.appendChild(crearOrderSummary(resumen,   ))
+}
+
+
+
+//Callback
+function cambiarCantidad(id, nuevaCantidad){
+ /*
+  const producto = productos.find(p => producto.id === id);
+  if(!producto) return;
+  seleccion[id] = nuevaCantidad;
+  actualizarVista();
+  */
+  console.log(`El articulo con el ${id} tiene ${nuevaCantidad} en stock`);
+}
+
+function vaciarCarrito(){
+  for(const id in seleccion) seleccion[id] = 0;
+  actualizarVista();
+  pintarResumen();
+}
 
 
 
 
+actualizarVista();
