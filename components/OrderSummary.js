@@ -14,6 +14,11 @@ export function crearOrderSummary(resumen, onVaciarCarrito) {
     panel.appendChild(div);
   }
   // ... pinta los totales y conecta el botón al callback onVaciarCarrito() ...
+  let buttonVaciar = document.createElement("button");
+  buttonVaciar.innerHTML = "Vaciar carrito";
+  buttonVaciar.id = "buttonVaciar";
+  buttonVaciar.addEventListener("click", onVaciarCarrito);
+  panel.appendChild(buttonVaciar);
   let divTotal = document.createElement("div");
   divTotal.id = "divTotal";
   divTotal.innerHTML = total + "€";
