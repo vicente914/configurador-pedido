@@ -9,7 +9,7 @@ export function crearProductCard(producto, cantidadActual, onCambiarCantidad) {
   buttonMas.innerHTML = "+";
   buttonMas.addEventListener("click", ()=>onCambiarCantidad(producto.id, cantidadActual + 1));
   let stockP = document.createElement("p");
-  stockP.innerHTML = producto.stock;
+  stockP.innerHTML = cantidadActual;
 
   let buttonMenos = document.createElement("button");
   buttonMenos.innerHTML = "-";
@@ -18,3 +18,6 @@ export function crearProductCard(producto, cantidadActual, onCambiarCantidad) {
   card.append(img,p,buttonMas,stockP,buttonMenos);
   return card;
 }
+
+// cambiar la forma del resumen ??
+// cambiar la interfaz
