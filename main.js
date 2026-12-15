@@ -7,6 +7,8 @@ const productos = [
   { id: 3, nombre: "Alfombrilla XL", precio: 18, stock: 10, img: 'hola' }
 ];
 
+
+
 // Ejemplo de estado de cantidades seleccionadas: { [idProducto]: cantidad }
 let seleccion = {
   1: 0,
