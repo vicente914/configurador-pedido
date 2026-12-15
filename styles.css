@@ -1,0 +1,16 @@
+#catalogo{
+    display: flex;
+    gap: 30px;
+
+    justify-content: space-evenly;
+}
+
+.product-card{
+    border: 1px solid;
+    border-radius: 10px;
+}
+
+
+.oculto{
+    visibility: hidden;
+}
