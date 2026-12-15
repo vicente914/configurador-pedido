@@ -9,7 +9,7 @@ export function crearProductCard(producto, cantidadActual, onCambiarCantidad) {
   buttonMas.innerHTML = "+";
   buttonMas.addEventListener("click", ()=>onCambiarCantidad(producto.id, cantidadActual + 1));
   let stockP = document.createElement("p");
-  stockP.innerHTML = "Stock disponible: "+producto.stock;
+  stockP.innerHTML = "Stock disponible  : "+producto.stock;
   let cantidadP = document.createElement("p");
   cantidadP.innerHTML = cantidadActual;
   let buttonMenos = document.createElement("button");
