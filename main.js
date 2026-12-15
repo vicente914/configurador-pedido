@@ -7,7 +7,7 @@ const productos = [
   { id: 3, nombre: "Alfombrilla XL", precio: 18, stock: 10}
 ];
 
-
+const carrito = [];
 
 // Ejemplo de estado de cantidades seleccionadas: { [idProducto]: cantidad }
 let seleccion = {
@@ -21,8 +21,7 @@ const catalogo = document.getElementById("catalogo");
 function actualizarVista(){
   catalogo.innerHTML = '';
   for (const producto of productos){
-    //console.log(producto);
-    
+    //console.log(producto); 
     catalogo.appendChild(crearProductCard(producto, seleccion[producto.id], cambiarCantidad));
   }
 
@@ -32,8 +31,9 @@ function actualizarVista(){
 const resumen = document.getElementById("resumen");
 function pintarResumen(){
   resumen.innerHTML = '';
+  
 
-  resumen.appendChild(crearOrderSummary(resumen,   ))
+  resumen.appendChild(crearOrderSummary(productos, vaciarCarrito))
 }
 
 
@@ -41,7 +41,7 @@ function pintarResumen(){
 //Callback
 function cambiarCantidad(id, nuevaCantidad){
  /*
-  const producto = productos.find(p => producto.id === id);
+  const producto = productos.find(p => p.id === id);
   if(!producto) return;
   seleccion[id] = nuevaCantidad;
   actualizarVista();
@@ -59,3 +59,4 @@ function vaciarCarrito(){
 
 
 actualizarVista();
+pintarResumen();
